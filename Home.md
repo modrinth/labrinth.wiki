@@ -24,7 +24,8 @@ The S3 backend is configured using these variables: <br/>
 `S3_SECRET`: The s3 secret <br/>
 `S3_URL`: The url to the host of the bucket <br/>
 `S3_REGION`: The region the bucket is hosted in <br/>
-`s3_BUCKET_NAME`: The name of the bucket <br/>
+`S3_BUCKET_NAME`: The name of the bucket <br/>
+`S3_PROVIDER`: The host of S3. If set to `do`, the purge cache feature will be used. <br/>
 
 The local backend is configured using these variables. This uses the local filesystem to store files: <br/>
 `MOCK_FILE_PATH`: The path used to store uploaded files; no default value, will panic if unspecified (Note: we may want to change this in the future) <br/>

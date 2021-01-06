@@ -37,10 +37,14 @@ versions = `version="1.16.3" OR version="1.16.2" OR version="1.16.1"`
 The allowed categories for `facets` are:
 - `"categories:{category-name}"`  
   Where category name is one of `worldgen`, `technology`, `food`, `magic`, `storage`, `library`, `adventure`, `utility`, `decoration`, `misc`, `equipment`, `cursed`, `fabric`, or `forge`
-- `"host:{host-name}"`  
-  Where host is one of `modrinth`, `curseforge`
 - `"versions:{version}"`  
   Where version is a valid Minecraft version, like `1.16.3` or `20w08a`
+- `"license:{license}"`  
+  Where license is a valid license id, like `mit` or `custom`
+- `"client_side:{side}"`  
+  Where side is a valid side type id, like `required` or `unsupported`
+- `"server_side:{side}"`  
+  Where side is a valid side type id, like `required` or `unsupported`
 
 #### Response:
 

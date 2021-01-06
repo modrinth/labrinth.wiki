@@ -9,6 +9,7 @@ Labrinth is mostly configured at runtime through environment variables.  Labrint
 `MEILISEARCH_ADDR`: The URL for the MeiliSearch instance used for search <br/>
 `BIND_ADDR`: The bind address for the server.  Should support IPv4 and IPv6 <br/>
 `RUST_LOG`: A specifier for what information to log, from rust's [`env-logger`](https://github.com/env-logger-rs/env_logger);  a reasonable default is `info,sqlx::query=warn`. <br/>
+`RATE_LIMIT_IGNORE_IPS`: A list of IPs that should have a lower rate limit factor. Useful for allowing the front-end to have a lower rate limit to prevent accidental timeouts.  <br/>
 
 ### CDN Config
 `STORGE_BACKEND`: `local`, `backblaze`, or `s3`, defaults to `local` <br/>

@@ -1,6 +1,6 @@
 # Modrinth Modpack Format
 
-The Modrinth modpack format is a simple format that lets you store modpacks. This was heavily inspired/copied from the [MODIP](https://github.com/modip-org) index project, with some changes to better suite Modrinth's API.
+The Modrinth modpack format is a simple format that lets you store modpacks.
 
 ## Fields
 

@@ -45,6 +45,8 @@ The allowed categories for `facets` are:
   Where side is a valid side type id, like `required` or `unsupported`
 - `"server_side:{side}"`  
   Where side is a valid side type id, like `required` or `unsupported`
+- `"host:{host}"`  
+  Deprecated, and no longer used. Kept for backwards compat
 
 #### Response:
 

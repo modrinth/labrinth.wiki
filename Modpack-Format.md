@@ -70,13 +70,13 @@ This object contains a list of IDs and version numbers that launchers will use i
 Available dependency IDs are:
 - `minecraft` - The Minecraft game
 - `forge` - The Minecraft Forge mod loader
-- `fabric` - The Fabric loader
+- `fabric-loader` - The Fabric loader
 
 An example `dependencies` object:
 ```json
 "dependencies": {
     "minecraft": "1.16.4",
-    "fabric": "0.10.8"
+    "fabric-loader": "0.10.8"
 }
 ```
 

@@ -7,6 +7,9 @@ The Modrinth modpack format is a simple format that lets you store modpacks.
 ### `formatVersion`
 The version of the format, stored as a number. The current value at the time of writing is `1`.
 
+### `game`
+The game of the modpack, stored as a string. The current available types are: 'minecraft' 
+
 ---
 
 ### `versionId`

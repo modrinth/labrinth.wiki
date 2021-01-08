@@ -13,7 +13,7 @@ The game of the modpack, stored as a string. The current available types are: 'm
 ---
 
 ### `versionId`
-A unique identifier for this specific version of the modpack. This follows the same rules of allowed characters as `id`.
+A unique identifier for this specific version of the modpack.
 
 ### `name`
 Human-readable name of the modpack.

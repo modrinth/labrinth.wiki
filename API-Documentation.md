@@ -156,17 +156,17 @@ GET `/api/v1/mod/{mod_id}/version`
 Response: An array of version ids for the mod
 
 ### Version Get
-GET `/api/v1/mod/{mod_id}/version/{version_id}`
+GET `/api/v1/version/{version_id}`
 
 Response: A [`Version` struct](#version) for the given version id
 
 ### Version Delete
-DELETE `/api/v1/mod/{mod_id}/version/{version_id}`
+DELETE `/api/v1/version/{version_id}`
 
 Deletes the version with the given id
 
 ### Version Create
-POST `/api/v1/mod/{mod_id}/version`
+POST `/api/v1//version`
 
 #### Request
 A multipart request:
@@ -192,7 +192,7 @@ TODO: changelog URL?  What is `version_body` meant for?
 Mod jars are then uploaded; any file with a `jar` file extension is checked against the `file_parts` array to make sure the name matches and is uploaded.
 
 ### Add file to version
-POST `/api/v1/mod/{mod_id}/version/{version_id}/file`
+POST `/api/v1/version/{version_id}/file`
 
 #### Request
 A multipart request:

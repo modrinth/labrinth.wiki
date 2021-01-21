@@ -107,16 +107,23 @@ Must start with a field named `data` with these contents (in JSON)
 | field | type | description |
 | --- | --- | --- |
 | `mod_name` | string | The title or name of the mod |
-| `mod_namespace` | string | The namespace of the mod (TODO: describe / verify this, justify its existence) |
+| `mod_slug` | string | The slug of the mod. Used for vanity URLS. |
 | `mod_description` | string | A short description of the mod |
-| `mod_body` | string | A long description of the mod, in markdown (TODO: we may want this as a multipart upload) |
+| `mod_body` | string | A long description of the mod, in markdown |
 | `initial_versions` | array of `InitialVersionData` | A list of initial versions to upload with the created mod |
-| `team_members` | array of `TeamMember` | The team of people that has ownership of this mod |
 | `categories` | array of strings | A list of the categories that the mod is in |
 | `issues_url` | string? | An optional link to where to submit bugs or issues with the mod |
 | `source_url` | string? | An optional link to the source code for the mod |
 | `wiki_url` | string? | An optional link to the mod's wiki page or other relevant information |
-TODO: add mod license and other metadata
+| `license_url` | string? | An optional link to the license for the mod |
+| `discord_url` | string? | An optional link to the discord for the mod |
+| `is_draft` | boolean? | Whether the mod should be saved as a draft instead of being sent to moderation for review |
+| `client_side` | side_type? | The support range for the client mod |
+| `server_side` | side_type? | The support range for the server mod |
+| `license_id` | string? | The license id that the mod follows |
+| `donation_urls` | array? of `DonationLink` | An optional list of all donation links the mod has |
+
+`side_type`: The side type of a mod, can be `required`, `optional`, `unsupported`
 
 `InitialVersionData`:
 
@@ -130,19 +137,11 @@ TODO: add mod license and other metadata
 | `game_versions` | array of game versions | A list of game versions that this version supports |
 | `release_channel` | `VersionType` | What type of release that this version is; `release`, `beta`, or `alpha` |
 | `loaders` | array of mod loaders | An array of the mod loaders that this mod supports |
+| `featured` | boolean | Whether the version should be featured on the mod's homepage |
 
 game versions: string, versions of minecraft  
 mod loaders: string, name of a modloader (`forge`, `fabric`)  
 `VersionType`: string, `release`, `beta`, or `alpha`  
-TODO: changelog URL?  What is `version_body` meant for?
-
-`TeamMember`:
-
-| field | type | description |
-| --- | --- | --- |
-| `user_id` | user id | The ID of the user associated with this member |
-| `name` | string | The name of the user |
-| `role` | string | The role of the user in this team |
 
 Can optionally contain a field `icon` with an icon image; supported types are `.bmp`, `.gif`, `.jpeg`, `.png`, `.svg(z)`, `.webp`, and `.rgb`
 
@@ -166,7 +165,7 @@ DELETE `/api/v1/version/{version_id}`
 Deletes the version with the given id
 
 ### Version Create
-POST `/api/v1//version`
+POST `/api/v1/version`
 
 #### Request
 A multipart request:
@@ -175,6 +174,7 @@ Must start with a field named `data` with these contents (in JSON)
 
 | field | type | description |
 | --- | --- | --- |
+| `mod_id` | mod_id | The mod ID this version will belong to |
 | `file_parts` | array of strings | An array of the multipart field names of each file that goes with this version |
 | `version_number` | string | A string that describes this version; should be something similar to semver, but isn't require to have a specific format |
 | `version_title` | string | The human readable name of the version |
@@ -183,11 +183,11 @@ Must start with a field named `data` with these contents (in JSON)
 | `game_versions` | array of game versions | A list of game versions that this version supports |
 | `release_channel` | `VersionType` | What type of release that this version is; `release`, `beta`, or `alpha` |
 | `loaders` | array of mod loaders | An array of the mod loaders that this mod supports |
+| `featured` | boolean | Whether the version should be featured on the mod's homepage |
 
 game versions: string, versions of minecraft  
 mod loaders: string, name of a modloader (`forge`, `fabric`)  
 `VersionType`: string, `release`, `beta`, or `alpha`  
-TODO: changelog URL?  What is `version_body` meant for?  
 
 Mod jars are then uploaded; any file with a `jar` file extension is checked against the `file_parts` array to make sure the name matches and is uploaded.
 
@@ -277,9 +277,7 @@ Gets the user with the given id
 Response: [`User` struct](#user)
 ### User Delete
 DELETE `/api/v1/user/{id}`  
-Currently does nothing, but in the future will delete the user with the given id
-
-TODO: let users delete their own accounts? GDPR compliance?
+Deletes the user with the given ID
 
 ## Structure Definitions
 
@@ -302,18 +300,27 @@ TODO: let users delete their own accounts? GDPR compliance?
 | field | type | description |
 | --- | --- | --- |
 | `id` | mod id | The ID of the mod, encoded as a base62 string |
+| `slug` | string | The slug of a mod, used for vanity URLs |
 | `team` | team id | The id of the team that has ownership of this mod |
 | `title` | string | The title or name of the mod |
 | `description` | string | A short description of the mod |
-| `body_url` | string | The link to the long description of the mod |
+| `body` | string | A long form description of the mod. |
+| `body_url` | string? | **DEPRECATED** The link to the long description of the mod |
+| `published` | datetime | The date at which the mod was first published |
+| `updated` | datetime | The date at which the mod was updated |
+| `status` | ModStatus | The status of the mod |
+| `license` | License | The license of the mod |
+| `client_side` | SideType | The support range for the client mod |
+| `server_side` | SideType | The support range for the server mod |
+| `downloads` | integer | The total number of downloads the mod has |
+| `categories` | array of strings | A list of the categories that the mod is in |
+| `versions` | array of version ids | A list of ids for versions of the mod |
 | `icon_url` | string? | The URL of the icon of the mod |
 | `issues_url` | string? | An optional link to where to submit bugs or issues with the mod |
 | `source_url` | string? | An optional link to the source code for the mod |
 | `wiki_url` | string? | An optional link to the mod's wiki page or other relevant information |
-| `published` | datetime | The date at which the mod was first published |
-| `downloads` | integer | The total number of downloads the mod has |
-| `categories` | array of strings | A list of the categories that the mod is in |
-| `versions` | array of version ids | A list of ids for versions of the mod |
+| `discord_url` | string? | An optional link to the mod's discord |
+| `donation_urls` | array of donation links | An optional list of all donation links the mod has |
 
 ### Version
 
@@ -322,9 +329,11 @@ TODO: let users delete their own accounts? GDPR compliance?
 |`id` | version id | The ID of the version, encoded as a base62 string |
 |`mod_id` | mod id | The ID of the mod this version is for |
 |`author_id` | user id | The ID of the author who published this version |
+|`featured` | user id | Whether the version is featured or not |
 |`name` | string | The name of this version |
 |`version_number` | string | The version number. Ideally will follow semantic versioning |
-|`changelog_url` | string? | A link to the changelog for this version of the mod |
+|`changelog` | string? | **DEPRECATED** The changelog for this version of the mod. |
+|`changelog_url` | string? | **DEPRECATED** A link to the changelog for this version of the mod |
 |`date_published` | datetime | The date that this version was published |
 |`downloads` | integer | The number of downloads this specific version has |
 |`version_type` | string | The type of the release - `alpha`, `beta`, or `release` |

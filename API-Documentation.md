@@ -121,7 +121,7 @@ Must start with a field named `data` with these contents (in JSON)
 | `client_side` | string? | The support range for the client mod - `required`, `optional`, `unsupported`, or `unknown` |
 | `server_side` | string? | The support range for the server mod - `required`, `optional`, `unsupported`, or `unknown` |
 | `license_id` | string? | The license id that the mod follows |
-| `donation_urls` | array? of [`DonationLink`](#donation) | An optional list of all donation links the mod has |
+| `donation_urls` | array? of [`DonationLink`](#donation-link) | An optional list of all donation links the mod has |
 
 `side_type`: The side type of a mod, can be `required`, `optional`, `unsupported`
 
@@ -320,7 +320,7 @@ Deletes the user with the given ID
 | `source_url` | string? | An optional link to the source code for the mod |
 | `wiki_url` | string? | An optional link to the mod's wiki page or other relevant information |
 | `discord_url` | string? | An optional link to the mod's discord |
-| `donation_urls` | array of [donation links](#donation) | An optional list of all donation links the mod has |
+| `donation_urls` | array of [donation links](#donation-link) | An optional list of all donation links the mod has |
 
 ### Version
 

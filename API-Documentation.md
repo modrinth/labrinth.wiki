@@ -118,10 +118,10 @@ Must start with a field named `data` with these contents (in JSON)
 | `license_url` | string? | An optional link to the license for the mod |
 | `discord_url` | string? | An optional link to the discord for the mod |
 | `is_draft` | boolean? | Whether the mod should be saved as a draft instead of being sent to moderation for review |
-| `client_side` | side_type? | The support range for the client mod |
-| `server_side` | side_type? | The support range for the server mod |
+| `client_side` | string? | The support range for the client mod - `required`, `optional`, `unsupported`, or `unknown` |
+| `server_side` | string? | The support range for the server mod - `required`, `optional`, `unsupported`, or `unknown` |
 | `license_id` | string? | The license id that the mod follows |
-| `donation_urls` | array? of `DonationLink` | An optional list of all donation links the mod has |
+| `donation_urls` | array? of [`DonationLink`](#donation) | An optional list of all donation links the mod has |
 
 `side_type`: The side type of a mod, can be `required`, `optional`, `unsupported`
 
@@ -308,10 +308,10 @@ Deletes the user with the given ID
 | `body_url` | string? | **DEPRECATED** The link to the long description of the mod |
 | `published` | datetime | The date at which the mod was first published |
 | `updated` | datetime | The date at which the mod was updated |
-| `status` | ModStatus | The status of the mod |
-| `license` | License | The license of the mod |
-| `client_side` | SideType | The support range for the client mod |
-| `server_side` | SideType | The support range for the server mod |
+| `status` | string | The status of the mod - `approved`, `rejected`, `draft`, `unlisted`, `processing`, or `unknown` |
+| `license` | [`License`](#license) | The license of the mod |
+| `client_side` | string | The support range for the client mod - `required`, `optional`, `unsupported`, or `unknown` |
+| `server_side` | string | The support range for the server mod - `required`, `optional`, `unsupported`, or `unknown` |
 | `downloads` | integer | The total number of downloads the mod has |
 | `categories` | array of strings | A list of the categories that the mod is in |
 | `versions` | array of version ids | A list of ids for versions of the mod |
@@ -320,7 +320,7 @@ Deletes the user with the given ID
 | `source_url` | string? | An optional link to the source code for the mod |
 | `wiki_url` | string? | An optional link to the mod's wiki page or other relevant information |
 | `discord_url` | string? | An optional link to the mod's discord |
-| `donation_urls` | array of donation links | An optional list of all donation links the mod has |
+| `donation_urls` | array of [donation links](#donation) | An optional list of all donation links the mod has |
 
 ### Version
 
@@ -332,7 +332,7 @@ Deletes the user with the given ID
 |`featured` | user id | Whether the version is featured or not |
 |`name` | string | The name of this version |
 |`version_number` | string | The version number. Ideally will follow semantic versioning |
-|`changelog` | string? | **DEPRECATED** The changelog for this version of the mod. |
+|`changelog` | string? | The changelog for this version of the mod. |
 |`changelog_url` | string? | **DEPRECATED** A link to the changelog for this version of the mod |
 |`date_published` | datetime | The date that this version was published |
 |`downloads` | integer | The number of downloads this specific version has |
@@ -351,3 +351,23 @@ A single mod file, with a url for the file and the file's hash
 | `hashes` | string to string map | A map of hashes of the file.  The key is the hashing algorithm and the value is the string version of the hash. |
 | `url` | string | A direct link to the file |
 | `filename` | string | The name of the file |
+
+#### License
+
+The license of a mod, representing the short id, long form name, and URL.
+
+| field | type | description |
+| --- | --- | --- |
+| `id` | string | The license id of a mod, retrieved from the licenses get route |
+| `name` | string | The long for name of a license |
+| `url` | string | The URL to this license |
+
+#### Donation Link
+The donation link of a mod, representing the platform id, platform name, and URL.
+
+| field | type | description |
+| --- | --- | --- |
+| `id` | string | The platform id of a mod, retrieved from the donation platforms get route |
+| `platform` | string | The long for name of a platform |
+| `url` | string | The URL to this donation link |
+

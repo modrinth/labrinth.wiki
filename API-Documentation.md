@@ -1,1 +1,0 @@
-This has been moved to the documentation site: https://docs.modrinth.com/api-spec/
